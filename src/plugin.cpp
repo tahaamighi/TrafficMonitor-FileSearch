@@ -1,4 +1,3 @@
-```cpp
 #define NOMINMAX
 
 #include <windows.h>
@@ -979,4 +978,3 @@ ITMPlugin* TMPluginGetInstance()
 {
     return &g_plugin;
 }
-```
