@@ -1,3 +1,4 @@
+
 name: Build File Search Plugin
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: windows-2022
+
     steps:
       - name: Checkout plugin
         uses: actions/checkout@v4
@@ -19,7 +21,9 @@ jobs:
           path: TrafficMonitor
 
       - name: Configure x64
-        run: cmake -S . -B build -A x64 -DTRAFFICMONITOR_SOURCE_DIR="${{ github.workspace }}/TrafficMonitor"
+        run: >
+          cmake -S . -B build -A x64
+          -DTRAFFICMONITOR_SOURCE_DIR="${{ github.workspace }}/TrafficMonitor"
 
       - name: Build Release
         run: cmake --build build --config Release --parallel
