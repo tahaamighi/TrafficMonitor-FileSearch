@@ -169,7 +169,7 @@ class FileSearchPlugin final : public ITMPlugin
 public:
     FileSearchPlugin() = default;
 
-    ~FileSearchPlugin() override
+    ~FileSearchPlugin()
     {
         StopSearchWorker();
 
