@@ -49,3 +49,23 @@ namespace
         if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Profile, 0, nullptr, &value)) && value)
         {
             result = value;
+
+
+
+                FileSearchPlugin g_plugin;
+
+    int SearchItem::OnMouseEvent(MouseEventType type, int, int, void*, int)
+    {
+        if (type == MT_LCLICKED || type == MT_DBCLICKED)
+        {
+            g_plugin.OpenSearchWindow();
+            return 1;
+        }
+        return 0;
+    }
+}
+
+extern "C" __declspec(dllexport) ITMPlugin* TMPluginGetInstance()
+{
+    return &g_plugin;
+}
